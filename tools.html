@@ -47,7 +47,42 @@
           'width' : 300,
           'params' : {}
         };
-      </script>
+    
+    function convCur() {
+      const v = parseFloat(document.getElementById("curAmt").value);
+      const t = document.getElementById("curType").value;
+      if (isNaN(v)) { document.getElementById("curOut").textContent = "Enter a valid number."; return; }
+      if (t === "fcfa_to_all") {
+        document.getElementById("curOut").innerHTML = (v / 5).toLocaleString() + " Rials<br>" + (v / 655.957).toFixed(2) + " EUR (€)<br>~" + (v / 600).toFixed(2) + " USD ($)";
+      } else if (t === "rial_to_fcfa") {
+        document.getElementById("curOut").textContent = (v * 5).toLocaleString() + " FCFA (XAF)";
+      } else if (t === "usd_to_fcfa") {
+        document.getElementById("curOut").textContent = "~" + Math.round(v * 600).toLocaleString() + " FCFA (XAF)";
+      } else {
+        document.getElementById("curOut").textContent = Math.round(v * 655.957).toLocaleString() + " FCFA (XAF)";
+      }
+    }
+    function genWifiQR() {
+      const ssid = document.getElementById("wifiSsid").value.trim();
+      const pass = document.getElementById("wifiPass").value.trim();
+      if (!ssid) { document.getElementById("wifiOut").textContent = "Enter Wi-Fi SSID first."; return; }
+      const payload = "WIFI:T:WPA;S:" + ssid + ";P:" + pass + ";;";
+      const url = "https://qrserver.com" + encodeURIComponent(payload);
+      document.getElementById("wifiOut").innerHTML = "<img src="" + url + "" alt="Wi-Fi QR" style="border-radius:8px; background:#fff; padding:6px;" />";
+    }
+    function doB64(enc) {
+      const txt = document.getElementById("b64Input").value;
+      if (!txt) { document.getElementById("b64Out").textContent = "Enter text first."; return; }
+      try {
+        const res = enc ? btoa(unescape(encodeURIComponent(txt))) : decodeURIComponent(escape(atob(txt)));
+        document.getElementById("b64Out").textContent = res;
+        navigator.clipboard?.writeText(res);
+      } catch (e) {
+        document.getElementById("b64Out").textContent = "Invalid Base64 input.";
+      }
+    }
+
+  </script>
       <script data-cfasync="false" src="https://bauval.org"></script>
     </div>
 
@@ -78,6 +113,39 @@
         <div class="result" id="secOut">Output will appear here...</div>
       </div>
     </div>
+
+
+      <div class="card">
+        <h2>4. FCFA / Rial / USD / EUR Converter</h2>
+        <p>Fast currency calculator for merchants (1 EUR = 655.96 FCFA, 1 Rial = 5 FCFA, 1 USD ≈ 600 FCFA).</p>
+        <input type="number" id="curAmt" placeholder="Amount (e.g. 10000)" />
+        <select id="curType" style="width:100%; padding:10px 12px; margin-bottom:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); background:rgba(0,0,0,0.55); color:#f8fafc;">
+          <option value="fcfa_to_all">FCFA (XAF) → Rial / EUR / USD</option>
+          <option value="rial_to_fcfa">Rial (Chad) → FCFA (XAF)</option>
+          <option value="usd_to_fcfa">USD ($) → FCFA (XAF)</option>
+          <option value="eur_to_fcfa">EUR (€) → FCFA (XAF)</option>
+        </select>
+        <button onclick="convCur()">Convert Now</button>
+        <div class="result" id="curOut">Conversion result will appear here...</div>
+      </div>
+
+      <div class="card">
+        <h2>5. Wi-Fi QR Code Generator</h2>
+        <p>Generate a scannable Wi-Fi QR code (Starlink, MikroTik, router) so guests connect without typing passwords.</p>
+        <input type="text" id="wifiSsid" placeholder="Wi-Fi Network Name (SSID)" />
+        <input type="text" id="wifiPass" placeholder="Wi-Fi Password" />
+        <button onclick="genWifiQR()">Generate Wi-Fi QR</button>
+        <div class="result" id="wifiOut" style="text-align:center;">Wi-Fi QR preview will appear here...</div>
+      </div>
+
+      <div class="card">
+        <h2>6. Base64 &amp; URL Encoder / Decoder</h2>
+        <p>Encode or decode Base64 strings and URLs instantly for web debugging and QA testing.</p>
+        <input type="text" id="b64Input" placeholder="Enter text or Base64 string" />
+        <button onclick="doB64(true)">Encode Base64</button>
+        <button onclick="doB64(false)" style="margin-top:8px; background:#a855f7; color:#fff;">Decode Base64</button>
+        <div class="result" id="b64Out">Output will appear here...</div>
+      </div>
 
     <div class="ad-box">
       <p style="font-size: 0.72rem; opacity: 0.55; margin-bottom: 10px; text-transform: uppercase;">Sponsored Resources</p>
