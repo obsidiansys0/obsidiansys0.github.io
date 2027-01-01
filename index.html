@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,9 +7,8 @@
   <style>
     :root {
       --bg-deep: #040711;
-      --glass: rgba(15, 23, 42, 0.45);
       --glass-border: rgba(148, 163, 184, 0.22);
-      --glass-highlight: rgba(56, 189, 248, 0.35);
+      --glass-highlight: rgba(56, 189, 248, 0.38);
       --cyan: #38bdf8;
       --indigo: #818cf8;
       --emerald: #34d399;
@@ -17,212 +16,135 @@
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    body {
-      background: var(--bg-deep);
-      color: var(--text);
-      overflow-x: hidden;
-      min-height: 100vh;
-      line-height: 1.65;
+    body { background: var(--bg-deep); color: var(--text); overflow-x: hidden; min-height: 100vh; line-height: 1.65; }
+    #canvas3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .wrapper { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 28px 22px 60px; }
+    .lang-bar { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .lang-btn {
+      padding: 8px 14px; border-radius: 12px; border: 1px solid var(--glass-border);
+      background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(14px); color: var(--text);
+      cursor: pointer; font-size: 0.88rem; font-weight: 600; transition: all 0.2s ease;
     }
-    #canvas3d {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-    .wrapper {
-      position: relative;
-      z-index: 1;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 36px 22px 60px;
-    }
+    .lang-btn:hover, .lang-btn.active { border-color: var(--cyan); background: rgba(56, 189, 248, 0.2); color: #fff; }
     .liquid-panel {
       background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(15,23,42,0.52) 100%);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: 1px solid var(--glass-border);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.22);
-      border-radius: 26px;
-      transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-      transform-style: preserve-3d;
+      border-radius: 26px; transition: transform 0.25s ease, border-color 0.3s ease; transform-style: preserve-3d;
     }
-    .liquid-panel:hover {
-      border-color: var(--glass-highlight);
-      box-shadow: 0 28px 70px rgba(56, 189, 248, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.32);
-    }
-    .hero {
-      padding: 46px 40px;
-      margin-bottom: 34px;
-      position: relative;
-      overflow: hidden;
-    }
+    .liquid-panel:hover { border-color: var(--glass-highlight); }
+    .hero { padding: 42px 38px; margin-bottom: 34px; }
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: var(--emerald);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 9px; padding: 7px 16px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald); font-size: 0.85rem; font-weight: 600; margin-bottom: 20px;
     }
-    .status-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 12px var(--emerald);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.3); } }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); }
     h1 {
-      font-size: clamp(2.3rem, 5vw, 3.6rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em;
       background: linear-gradient(95deg, #ffffff 15%, #38bdf8 55%, #818cf8 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px;
     }
-    .tagline {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--cyan);
-      margin-bottom: 16px;
-    }
-    .bio {
-      color: #cbd5e1;
-      max-width: 780px;
-      font-size: 1.02rem;
-      margin-bottom: 28px;
-    }
+    .tagline { font-size: 1.15rem; font-weight: 600; color: var(--cyan); margin-bottom: 16px; }
+    .bio { color: #cbd5e1; max-width: 780px; font-size: 1.02rem; margin-bottom: 28px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
     .btn {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 13px 22px; border-radius: 14px; font-weight: 600;
-      text-decoration: none; font-size: 0.95rem; transition: all 0.25s ease;
+      display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 14px;
+      font-weight: 600; text-decoration: none; font-size: 0.95rem; transition: all 0.25s ease;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      color: #fff;
-      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.35);
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(14, 165, 233, 0.5); }
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--glass-border);
-      color: var(--text);
-    }
-    .btn-glass:hover { background: rgba(56, 189, 248, 0.14); border-color: var(--cyan); transform: translateY(-2px); }
-    .section-title {
-      font-size: 1.45rem;
-      font-weight: 700;
-      margin: 34px 0 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #f1f5f9;
-    }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; box-shadow: 0 10px 28px rgba(14, 165, 233, 0.35); }
+    .btn-glass { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border); color: var(--text); }
+    .btn-glass:hover { background: rgba(56, 189, 248, 0.14); border-color: var(--cyan); }
+    .section-title { font-size: 1.45rem; font-weight: 700; margin: 34px 0 18px; color: #f1f5f9; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
     .card { padding: 28px; }
     .card-badge {
-      display: inline-block; font-size: 0.76rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.06em;
-      padding: 4px 11px; border-radius: 8px;
-      background: rgba(56, 189, 248, 0.14); color: var(--cyan);
-      margin-bottom: 14px;
+      display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 4px 11px; border-radius: 8px;
+      background: rgba(56, 189, 248, 0.14); color: var(--cyan); margin-bottom: 14px;
     }
     .card h3 { font-size: 1.22rem; margin-bottom: 10px; color: #fff; }
     .card p { color: var(--muted); font-size: 0.95rem; }
     .tags { display: flex; flex-wrap: wrap; gap: 10px; padding: 24px; }
-    .tag {
-      padding: 8px 15px; border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 0.88rem; color: #e2e8f0;
-    }
-    .ad-zone {
-      max-width: 960px; margin: 32px auto; padding: 16px;
-      text-align: center; border-radius: 20px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    footer {
-      margin-top: 38px; padding: 26px; text-align: center;
-      color: var(--muted); font-size: 0.9rem;
-    }
+    .tag { padding: 8px 15px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.88rem; color: #e2e8f0; }
+    .ad-zone { max-width: 960px; margin: 32px auto; padding: 16px; text-align: center; border-radius: 20px; background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.08); }
+    footer { margin-top: 38px; padding: 26px; text-align: center; color: var(--muted); font-size: 0.9rem; }
     footer a { color: var(--cyan); text-decoration: none; }
   </style>
 </head>
 <body>
   <canvas id="canvas3d"></canvas>
   <div class="wrapper">
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('fr')">🇫🇷 Français</button>
+      <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
+      <button class="lang-btn" onclick="setLang('ar')">🇸🇦 العربية</button>
+      <button class="lang-btn" onclick="setLang('es')">🇪🇸 Español</button>
+    </div>
+
     <section class="liquid-panel hero tilt-card">
-      <div class="status-pill"><span class="status-dot"></span> Disponible pour Projets Logiciels, Audits de Sécurité &amp; Conseil IT</div>
+      <div class="status-pill"><span class="status-dot"></span> <span data-i18n="status">Disponible pour Projets Logiciels, Audits de Sécurité &amp; Conseil IT</span></div>
       <h1>ObsidianSys</h1>
-      <div class="tagline">Architecte Logiciel • Spécialiste en Cybersécurité • Informatique Appliquée à la Gestion</div>
-      <p class="bio">
-        Diplômé en <strong>Informatique Appliquée à la Gestion</strong> et certifié à l'issue de formations spécialisées en <strong>cybersécurité</strong>, je conçois et déploie des applications sur mesure à haute valeur ajoutée pour les entreprises, les commerces et les organisations, tout en réalisant des audits de sécurité et des tests qualité rigoureux.
+      <div class="tagline" data-i18n="tagline">Architecte Logiciel • Spécialiste en Cybersécurité • Informatique Appliquée à la Gestion</div>
+      <p class="bio" data-i18n="bio">
+        Diplômé en Informatique Appliquée à la Gestion et certifié à l'issue de formations spécialisées en cybersécurité, je conçois et déploie des applications sur mesure à haute valeur ajoutée pour les entreprises, les commerces et les organisations, tout en réalisant des audits de sécurité et des tests qualité rigoureux.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:obsidiansys.official@gmail.com">✉ Contacter ObsidianSys</a>
-        <a class="btn btn-glass" href="https://wa.me/23590770011" target="_blank">💬 WhatsApp Direct</a>
-        <a class="btn btn-glass" href="https://github.com/obsidiansys0" target="_blank">⚡ Profil GitHub</a>
-        <a class="btn btn-glass" href="tools.html">🛠 Outils Web Gratuits</a>
+        <a class="btn btn-primary" href="mailto:obsidiansys.official@gmail.com" data-i18n="btn_contact">✉ Contacter ObsidianSys</a>
+        <a class="btn btn-glass" href="https://wa.me" target="_blank" data-i18n="btn_wa">💬 WhatsApp Direct</a>
+        <a class="btn btn-glass" href="https://github.com" target="_blank" data-i18n="btn_gh">⚡ Profil GitHub</a>
+        <a class="btn btn-glass" href="tools.html" data-i18n="btn_tools">🛠 Outils Web Gratuits</a>
       </div>
     </section>
 
-    <h2 class="section-title">⚡ Domaines d'Expertise &amp; Ingénierie</h2>
+    <h2 class="section-title" data-i18n="sec_exp">⚡ Domaines d'Expertise &amp; Ingénierie</h2>
     <div class="grid-3">
       <div class="liquid-panel card tilt-card">
-        <span class="card-badge">Ingénierie Applicative</span>
-        <h3>Création d'Applications Métiers</h3>
-        <p>Conception complète d'applications mobiles et web performantes, ergonomiques et autonomes, taillées pour optimiser la gestion commerciale, le suivi opérationnel et la productivité.</p>
+        <span class="card-badge" data-i18n="c1_b">Ingénierie Applicative</span>
+        <h3 data-i18n="c1_t">Création d'Applications Métiers</h3>
+        <p data-i18n="c1_p">Conception complète d'applications mobiles et web performantes, ergonomiques et autonomes, taillées pour optimiser la gestion commerciale, le suivi opérationnel et la productivité.</p>
       </div>
       <div class="liquid-panel card tilt-card">
-        <span class="card-badge">Sécurité Offensive &amp; Défensive</span>
-        <h3>Cybersécurité &amp; Architecture Réseau</h3>
-        <p>Formation spécialisée en sécurité des systèmes d'information, analyse de vulnérabilités applicatives, durcissement d'infrastructures réseau et protection des données critiques.</p>
+        <span class="card-badge" data-i18n="c2_b">Sécurité Offensive &amp; Défensive</span>
+        <h3 data-i18n="c2_t">Cybersécurité &amp; Architecture Réseau</h3>
+        <p data-i18n="c2_p">Formation spécialisée en sécurité des systèmes d'information, analyse de vulnérabilités applicatives, durcissement d'infrastructures réseau et protection des données critiques.</p>
       </div>
       <div class="liquid-panel card tilt-card">
-        <span class="card-badge">Assurance Qualité</span>
-        <h3>Audit Technique &amp; Validation QA</h3>
-        <p>Tests fonctionnels approfondis, détection d'anomalies critiques, analyse de résilience et validation multi-environnements pour garantir des logiciels fiables avant déploiement.</p>
+        <span class="card-badge" data-i18n="c3_b">Assurance Qualité</span>
+        <h3 data-i18n="c3_t">Audit Technique &amp; Validation QA</h3>
+        <p data-i18n="c3_p">Tests fonctionnels approfondis, détection d'anomalies critiques, analyse de résilience et validation multi-environnements pour garantir des logiciels fiables avant déploiement.</p>
       </div>
     </div>
 
-    <h2 class="section-title">🧬 Compétences &amp; Formation Académique</h2>
+    <h2 class="section-title" data-i18n="sec_edu">🧬 Compétences &amp; Formation Académique</h2>
     <div class="liquid-panel tags">
-      <span class="tag">🎓 Diplôme en Informatique Appliquée à la Gestion</span>
-      <span class="tag">🛡 Formation Certifiée en Cybersécurité</span>
-      <span class="tag">📱 Développement d'Applications Sur Mesure</span>
-      <span class="tag">🔍 Audit de Vulnérabilités &amp; Sécurité Web</span>
-      <span class="tag">🌐 Architecture &amp; Administration Réseau</span>
-      <span class="tag">⚙ Automatisation &amp; Ingénierie Système</span>
-      <span class="tag">✅ Assurance Qualité Logicielle (QA)</span>
+      <span class="tag" data-i18n="t1">🎓 Diplôme en Informatique Appliquée à la Gestion</span>
+      <span class="tag" data-i18n="t2">🛡 Formation Certifiée en Cybersécurité</span>
+      <span class="tag" data-i18n="t3">📱 Développement d'Applications Sur Mesure</span>
+      <span class="tag" data-i18n="t4">🔍 Audit de Vulnérabilités &amp; Sécurité Web</span>
+      <span class="tag" data-i18n="t5">🌐 Architecture &amp; Administration Réseau</span>
+      <span class="tag" data-i18n="t6">⚙ Automatisation &amp; Ingénierie Système</span>
+      <span class="tag" data-i18n="t7">✅ Assurance Qualité Logicielle (QA)</span>
     </div>
 
-    <h2 class="section-title">🚀 Solutions &amp; Réalisations</h2>
+    <h2 class="section-title" data-i18n="sec_sol">🚀 Solutions &amp; Réalisations</h2>
     <div class="grid-2">
       <div class="liquid-panel card tilt-card">
-        <span class="card-badge">Gestion &amp; Commerce</span>
-        <h3>Suite Professionnelle CashPro</h3>
-        <p>Solution complète de gestion commerciale, d'inventaire, de suivi des ventes et de trésorerie conçue pour fonctionner avec une fiabilité maximale et une prise en main immédiate.</p>
+        <span class="card-badge" data-i18n="s1_b">Gestion &amp; Commerce</span>
+        <h3 data-i18n="s1_t">Suite Professionnelle CashPro</h3>
+        <p data-i18n="s1_p">Solution complète de gestion commerciale, d'inventaire, de suivi des ventes et de trésorerie conçue pour fonctionner avec une fiabilité maximale et une prise en main immédiate.</p>
       </div>
       <div class="liquid-panel card tilt-card">
-        <span class="card-badge">Sécurité &amp; Diagnostic</span>
-        <h3>NetAudit-CLI &amp; Outils Scientifiques</h3>
-        <p>Suite d'utilitaires dédiés à l'audit réseau, à l'inspection cryptographique SSL/TLS, à l'analyse d'en-têtes de sécurité et au diagnostic technique rapide.</p>
+        <span class="card-badge" data-i18n="s2_b">Sécurité &amp; Diagnostic</span>
+        <h3 data-i18n="s2_t">NetAudit-CLI &amp; Outils Scientifiques</h3>
+        <p data-i18n="s2_p">Suite d'utilitaires dédiés à l'audit réseau, à l'inspection cryptographique SSL/TLS, à l'analyse d'en-têtes de sécurité et au diagnostic technique rapide.</p>
       </div>
     </div>
     <div class="ad-zone">
-      <p style="font-size: 0.72rem; opacity: 0.5; margin-bottom: 10px; text-transform: uppercase;">Sponsored Resources</p>
-      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/0e5489ff4ac91762e101d90f7e78abc2"></script>
+      <p style="font-size: 0.72rem; opacity: 0.5; margin-bottom: 10px; text-transform: uppercase;" data-i18n="ad_label">Ressources Sponsorisées</p>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org"></script>
       <div id="container-0e5489ff4ac91762e101d90f7e78abc2"></div>
     </div>
 
@@ -236,16 +158,99 @@
           'params' : {}
         };
       </script>
-      <script data-cfasync="false" src="https://bauval.org/22/c485c36808cd1b477519b298f2f1853e"></script>
+      <script data-cfasync="false" src="https://bauval.org"></script>
     </div>
 
     <footer class="liquid-panel">
-      <strong>ObsidianSys</strong> — Ingénierie Logicielle, Cybersécurité &amp; Solutions de Gestion<br />
-      Contact : <a href="mailto:obsidiansys.official@gmail.com">obsidiansys.official@gmail.com</a> • <a href="https://wa.me/23590770011" target="_blank">WhatsApp</a> • <a href="https://github.com/obsidiansys0" target="_blank">GitHub</a>
+      <strong>ObsidianSys</strong> — <span data-i18n="footer_sub">Ingénierie Logicielle, Cybersécurité &amp; Solutions de Gestion</span><br />
+      <span data-i18n="footer_contact">Contact</span> : <a href="mailto:obsidiansys.official@gmail.com">obsidiansys.official@gmail.com</a> • <a href="https://wa.me" target="_blank">WhatsApp</a> • <a href="https://github.com" target="_blank">GitHub</a>
     </footer>
   </div>
 
   <script>
+    const I18N = {
+      fr: {
+        status: "Disponible pour Projets Logiciels, Audits de Sécurité & Conseil IT",
+        tagline: "Architecte Logiciel • Spécialiste en Cybersécurité • Informatique Appliquée à la Gestion",
+        bio: "Diplômé en Informatique Appliquée à la Gestion et certifié à l'issue de formations spécialisées en cybersécurité, je conçois et déploie des applications sur mesure à haute valeur ajoutée pour les entreprises, les commerces et les organisations, tout en réalisant des audits de sécurité et des tests qualité rigoureux.",
+        btn_contact: "✉ Contacter ObsidianSys", btn_wa: "💬 WhatsApp Direct", btn_gh: "⚡ Profil GitHub", btn_tools: "🛠 Outils Web Gratuits",
+        sec_exp: "⚡ Domaines d'Expertise & Ingénierie",
+        c1_b: "Ingénierie Applicative", c1_t: "Création d'Applications Métiers", c1_p: "Conception complète d'applications mobiles et web performantes, ergonomiques et autonomes, taillées pour optimiser la gestion commerciale, le suivi opérationnel et la productivité.",
+        c2_b: "Sécurité Offensive & Défensive", c2_t: "Cybersécurité & Architecture Réseau", c2_p: "Formation spécialisée en sécurité des systèmes d'information, analyse de vulnérabilités applicatives, durcissement d'infrastructures réseau et protection des données critiques.",
+        c3_b: "Assurance Qualité", c3_t: "Audit Technique & Validation QA", c3_p: "Tests fonctionnels approfondis, détection d'anomalies critiques, analyse de résilience et validation multi-environnements pour garantir des logiciels fiables avant déploiement.",
+        sec_edu: "🧬 Compétences & Formation Académique",
+        t1: "🎓 Diplôme en Informatique Appliquée à la Gestion", t2: "🛡 Formation Certifiée en Cybersécurité", t3: "📱 Développement d'Applications Sur Mesure",
+        t4: "🔍 Audit de Vulnérabilités & Sécurité Web", t5: "🌐 Architecture & Administration Réseau", t6: "⚙ Automatisation & Ingénierie Système", t7: "✅ Assurance Qualité Logicielle (QA)",
+        sec_sol: "🚀 Solutions & Réalisations",
+        s1_b: "Gestion & Commerce", s1_t: "Suite Professionnelle CashPro", s1_p: "Solution complète de gestion commerciale, d'inventaire, de suivi des ventes et de trésorerie conçue pour fonctionner avec une fiabilité maximale et une prise en main immédiate.",
+        s2_b: "Sécurité & Diagnostic", s2_t: "NetAudit-CLI & Outils Scientifiques", s2_p: "Suite d'utilitaires dédiés à l'audit réseau, à l'inspection cryptographique SSL/TLS, à l'analyse d'en-têtes de sécurité et au diagnostic technique rapide.",
+        ad_label: "Ressources Sponsorisées", footer_sub: "Ingénierie Logicielle, Cybersécurité & Solutions de Gestion", footer_contact: "Contact"
+      },
+      en: {
+        status: "Available for Software Projects, Security Audits & IT Consulting",
+        tagline: "Software Architect • Cybersecurity Specialist • Applied Computer Science for Management",
+        bio: "Graduate in Applied Computer Science for Business Management and certified through specialized cybersecurity training, I design and deploy high-value custom applications for businesses, merchants, and organizations while performing rigorous security audits and quality assurance testing.",
+        btn_contact: "✉ Contact ObsidianSys", btn_wa: "💬 Direct WhatsApp", btn_gh: "⚡ GitHub Profile", btn_tools: "🛠 Free Web Tools",
+        sec_exp: "⚡ Core Expertise & Engineering",
+        c1_b: "Application Engineering", c1_t: "Custom Business Applications", c1_p: "End-to-end design of high-performance, intuitive, and autonomous mobile and web applications built to optimize commercial operations, tracking, and productivity.",
+        c2_b: "Offensive & Defensive Security", c2_t: "Cybersecurity & Network Architecture", c2_p: "Specialized training in information systems security, application vulnerability assessment, network infrastructure hardening, and critical data protection.",
+        c3_b: "Quality Assurance", c3_t: "Technical Audit & QA Validation", c3_p: "In-depth functional testing, critical defect detection, resilience analysis, and multi-environment validation to guarantee reliable software before release.",
+        sec_edu: "🧬 Skills & Academic Background",
+        t1: "🎓 Degree in Applied Computer Science for Management", t2: "🛡 Certified Cybersecurity Training", t3: "📱 Custom Application Development",
+        t4: "🔍 Vulnerability Assessment & Web Security", t5: "🌐 Network Architecture & Administration", t6: "⚙ Automation & Systems Engineering", t7: "✅ Software Quality Assurance (QA)",
+        sec_sol: "🚀 Solutions & Featured Work",
+        s1_b: "Management & Commerce", s1_t: "CashPro Enterprise Suite", s1_p: "Complete commercial management, inventory, sales tracking, and cashflow solution engineered for maximum reliability and immediate usability.",
+        s2_b: "Security & Diagnostics", s2_t: "NetAudit-CLI & Scientific Utilities", s2_p: "Suite of utilities dedicated to network auditing, SSL/TLS cryptographic inspection, security header analysis, and rapid technical diagnostics.",
+        ad_label: "Sponsored Resources", footer_sub: "Software Engineering, Cybersecurity & Management Solutions", footer_contact: "Contact"
+      },
+      ar: {
+        status: "متاح لمشاريع البرمجيات، تدقيق الأمن السيبراني والاستشارات التقنية",
+        tagline: "مهندس برمجيات • أخصائي أمن سيبراني • المعلوماتية التطبيقية للتسيير",
+        bio: "حاصل على شهادة جامعية في المعلوماتية التطبيقية للتسيير وشهادات متخصصة في الأمن السيبراني، أقوم بتصميم وتطوير تطبيقات مخصصة عالية الكفاءة للشركات والمتاجر والمؤسسات، مع تنفيذ عمليات تدقيق أمني واختبارات جودة برمجية دقيقة.",
+        btn_contact: "✉ تواصل مع ObsidianSys", btn_wa: "💬 واتساب مباشر", btn_gh: "⚡ حساب GitHub", btn_tools: "🛠 أدوات ويب مجانية",
+        sec_exp: "⚡ مجالات الخبرة والهندسة",
+        c1_b: "هندسة التطبيقات", c1_t: "تطوير تطبيقات الأعمال المخصصة", c1_p: "تصميم متكامل لتطبيقات الهواتف والويب عالية الأداء وسهلة الاستخدام لتحسين الإدارة التجارية ومتابعة العمليات ورفع الإنتاجية.",
+        c2_b: "الأمن السيبراني", c2_t: "أمن المعلومات وهندسة الشبكات", c2_p: "تكوين متخصص في أمن أنظمة المعلومات، تحليل الثغرات الأمنية للتطبيقات، تحصين البنية التحتية للشبكات وحماية البيانات الحساسة.",
+        c3_b: "ضمان الجودة", c3_t: "التدقيق التقني واختبار الجودة (QA)", c3_p: "اختبارات وظيفية شاملة، اكتشاف الأخطاء البرمجية الحرجة، تحليل الاستقرار والتحقق عبر بيئات متعددة لضمان موثوقية البرمجيات.",
+        sec_edu: "🧬 المهارات والمؤهلات العلمية",
+        t1: "🎓 شهادة في المعلوماتية التطبيقية للتسيير", t2: "🛡 تكوين معتمد في الأمن السيبراني", t3: "📱 تطوير التطبيقات المخصصة",
+        t4: "🔍 فحص الثغرات وأمن الويب", t5: "🌐 هندسة وإدارة الشبكات", t6: "⚙ الأتمتة وهندسة الأنظمة", t7: "✅ ضمان جودة البرمجيات (QA)",
+        sec_sol: "🚀 الحلول والمشاريع المنجزة",
+        s1_b: "الإدارة والتجارة", s1_t: "منظومة CashPro الاحترافية", s1_p: "حل متكامل لإدارة المبيعات والمخزون والتدفقات المالية مصمم للعمل بأعلى درجات الموثوقية والسرعة وسهولة الاستخدام.",
+        s2_b: "الأمن والتشخيص", s2_t: "أداة NetAudit-CLI والأدوات العلمية", s2_p: "مجموعة أدوات متخصصة في تدقيق الشبكات، فحص شهادات التشفير SSL/TLS، تحليل ترويسات الأمان والتشخيص التقني السريع.",
+        ad_label: "موارد برعاية إعلانية", footer_sub: "هندسة البرمجيات، الأمن السيبراني وحلول التسيير", footer_contact: "للتواصل"
+      },
+      es: {
+        status: "Disponible para Proyectos de Software, Auditorías de Seguridad y Consultoría TI",
+        tagline: "Arquitecto de Software • Especialista en Ciberseguridad • Informática Aplicada a la Gestión",
+        bio: "Graduado en Informática Aplicada a la Gestión y certificado tras formaciones especializadas en ciberseguridad, diseño e implemento aplicaciones a medida de alto valor para empresas, comercios y organizaciones, realizando auditorías de seguridad y pruebas de calidad rigurosas.",
+        btn_contact: "✉ Contactar ObsidianSys", btn_wa: "💬 WhatsApp Directo", btn_gh: "⚡ Perfil de GitHub", btn_tools: "🛠 Herramientas Web Gratis",
+        sec_exp: "⚡ Áreas de Especialización e Ingeniería",
+        c1_b: "Ingeniería de Aplicaciones", c1_t: "Creación de Aplicaciones Empresariales", c1_p: "Diseño integral de aplicaciones móviles y web de alto rendimiento, intuitivas y autónomas para optimizar la gestión comercial y la productividad.",
+        c2_b: "Seguridad Ofensiva y Defensiva", c2_t: "Ciberseguridad y Arquitectura de Redes", c2_p: "Formación especializada en seguridad de sistemas de información, análisis de vulnerabilidades, fortalecimiento de redes y protección de datos críticos.",
+        c3_b: "Aseguramiento de Calidad", c3_t: "Auditoría Técnica y Validación QA", c3_p: "Pruebas funcionales exhaustivas, detección de fallos críticos, análisis de resiliencia y validación multientorno para garantizar software confiable.",
+        sec_edu: "🧬 Competencias y Formación Académica",
+        t1: "🎓 Título en Informática Aplicada a la Gestión", t2: "🛡 Formación Certificada en Ciberseguridad", t3: "📱 Desarrollo de Aplicaciones a Medida",
+        t4: "🔍 Auditoría de Vulnerabilidades y Seguridad Web", t5: "🌐 Arquitectura y Administración de Redes", t6: "⚙ Automatización e Ingeniería de Sistemas", t7: "✅ Aseguramiento de Calidad de Software (QA)",
+        sec_sol: "🚀 Soluciones y Proyectos Destacados",
+        s1_b: "Gestión y Comercio", s1_t: "Suite Profesional CashPro", s1_p: "Solución completa de gestión comercial, inventario, seguimiento de ventas y tesorería diseñada para funcionar con máxima fiabilidad.",
+        s2_b: "Seguridad y Diagnóstico", s2_t: "NetAudit-CLI y Utilidades Científicas", s2_p: "Conjunto de herramientas dedicadas a la auditoría de redes, inspección criptográfica SSL/TLS y diagnóstico técnico rápido.",
+        ad_label: "Recursos Patrocinados", footer_sub: "Ingeniería de Software, Ciberseguridad y Soluciones de Gestión", footer_contact: "Contacto"
+      }
+    };
+
+    function setLang(lang) {
+      const dict = I18N[lang] || I18N.fr;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
     const canvas = document.getElementById('canvas3d');
     const ctx = canvas.getContext('2d');
     let w, h, particles = [], mouse = { x: -999, y: -999 };
@@ -254,11 +259,7 @@
     window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
 
     for (let i = 0; i < 75; i++) {
-      particles.push({
-        x: Math.random() * w, y: Math.random() * h,
-        z: Math.random() * 1.6 + 0.4,
-        vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55
-      });
+      particles.push({ x: Math.random() * w, y: Math.random() * h, z: Math.random() * 1.6 + 0.4, vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55 });
     }
     function animate() {
       ctx.clearRect(0, 0, w, h);
@@ -267,26 +268,20 @@
         p.x += p.vx * p.z; p.y += p.vy * p.z;
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.8 * p.z, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.65)';
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.8 * p.z, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.65)'; ctx.fill();
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const d = Math.hypot(p.x - p2.x, p.y - p2.y);
           if (d < 135) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - d / 135) * 0.25})`;
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - d / 135) * 0.25})`; ctx.stroke();
           }
         }
         const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
         if (dm < 170) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - dm / 170) * 0.45})`;
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - dm / 170) * 0.45})`; ctx.stroke();
         }
       }
       requestAnimationFrame(animate);
