@@ -1,249 +1,307 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ObsidianSys | Full-Stack Developer, QA Engineer & Cybersecurity Specialist</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ObsidianSys | Ingénierie Logicielle, Cybersécurité &amp; Solutions Numériques</title>
   <style>
     :root {
-      --bg1: #040711;
-      --bg2: #0a1124;
-      --glass: rgba(255, 255, 255, 0.045);
-      --glass-hover: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 255, 255, 0.14);
-      --highlight: rgba(255, 255, 255, 0.28);
+      --bg-deep: #040711;
+      --glass: rgba(15, 23, 42, 0.45);
+      --glass-border: rgba(148, 163, 184, 0.22);
+      --glass-highlight: rgba(56, 189, 248, 0.35);
       --cyan: #38bdf8;
-      --emerald: #10b981;
-      --violet: #8b5cf6;
+      --indigo: #818cf8;
+      --emerald: #34d399;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     body {
-      min-height: 100vh;
-      background: radial-gradient(circle at 15% 15%, #112240 0%, var(--bg1) 50%, #02040a 100%);
+      background: var(--bg-deep);
       color: var(--text);
       overflow-x: hidden;
-      line-height: 1.6;
+      min-height: 100vh;
+      line-height: 1.65;
     }
-    /* Orbes lumineux Liquid Glass en arrière-plan */
-    .orb {
+    #canvas3d {
       position: fixed;
-      border-radius: 50%;
-      filter: blur(90px);
-      z-index: -1;
-      opacity: 0.45;
-      animation: float 14s ease-in-out infinite alternate;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
-    .orb-1 { width: 340px; height: 340px; background: var(--cyan); top: -80px; left: -60px; }
-    .orb-2 { width: 380px; height: 380px; background: var(--violet); bottom: -100px; right: -80px; animation-delay: -5s; }
-    .orb-3 { width: 240px; height: 240px; background: var(--emerald); top: 45%; left: 55%; opacity: 0.25; }
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(30px, 25px) scale(1.08); }
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 22px 60px;
     }
-
-    .container { max-width: 980px; margin: 0 auto; padding: 36px 20px 60px; }
-
-    /* Panneaux Liquid Glass */
-    .liquid-card {
-      background: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-top: 1px solid var(--highlight);
-      border-left: 1px solid var(--highlight);
-      border-radius: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+    .liquid-panel {
+      background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(15,23,42,0.52) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      border-radius: 26px;
+      transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
     }
-    .liquid-card:hover {
-      transform: translateY(-4px);
-      background: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%);
-      box-shadow: 0 25px 60px rgba(56, 189, 248, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    .liquid-panel:hover {
+      border-color: var(--glass-highlight);
+      box-shadow: 0 28px 70px rgba(56, 189, 248, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.32);
     }
-
-    /* En-tête Hero */
-    .hero { padding: 36px 32px; margin-bottom: 32px; position: relative; }
+    .hero {
+      padding: 46px 40px;
+      margin-bottom: 34px;
+      position: relative;
+      overflow: hidden;
+    }
     .status-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #6ee7b7; font-size: 0.82rem; font-weight: 600; margin-bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.3); } }
     h1 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #ffffff, var(--cyan), #a7f3d0);
+      letter-spacing: -0.03em;
+      background: linear-gradient(95deg, #ffffff 15%, #38bdf8 55%, #818cf8 95%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
-    .tagline { font-size: 1.1rem; color: var(--cyan); font-weight: 600; margin-bottom: 14px; }
-    .bio { color: var(--muted); max-width: 760px; font-size: 0.98rem; margin-bottom: 22px; }
-
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .tagline {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-bottom: 16px;
+    }
+    .bio {
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
     .btn {
-      padding: 11px 22px; border-radius: 14px; font-weight: 700; font-size: 0.92rem;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-      transition: all 0.25s ease;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 13px 22px; border-radius: 14px; font-weight: 600;
+      text-decoration: none; font-size: 0.95rem; transition: all 0.25s ease;
     }
     .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), #0284c7);
-      color: #031525; box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.35);
     }
-    .btn-primary:hover { transform: scale(1.03); box-shadow: 0 12px 30px rgba(56, 189, 248, 0.5); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(14, 165, 233, 0.5); }
     .btn-glass {
-      background: rgba(255,255,255,0.07); color: var(--text);
-      border: 1px solid var(--border); backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
     }
-    .btn-glass:hover { background: rgba(255,255,255,0.14); }
-
-    /* Sections */
-    .sec-title { font-size: 1.35rem; font-weight: 700; margin: 34px 0 16px; display: flex; align-items: center; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
-    .service-card { padding: 24px; }
-    .icon-box {
-      width: 44px; height: 44px; border-radius: 12px;
-      display: grid; place-items: center; font-size: 1.35rem; margin-bottom: 14px;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+    .btn-glass:hover { background: rgba(56, 189, 248, 0.14); border-color: var(--cyan); transform: translateY(-2px); }
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 34px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #f1f5f9;
     }
-    .service-card h3 { font-size: 1.12rem; margin-bottom: 8px; color: #fff; }
-    .service-card p { color: var(--muted); font-size: 0.92rem; }
-
-    /* Badges Compétences */
-    .skills-wrap { padding: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
-    .chip {
-      padding: 7px 14px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #e2e8f0;
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+    .card { padding: 28px; }
+    .card-badge {
+      display: inline-block; font-size: 0.76rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 4px 11px; border-radius: 8px;
+      background: rgba(56, 189, 248, 0.14); color: var(--cyan);
+      margin-bottom: 14px;
     }
-    .chip.accent { border-color: rgba(56, 189, 248, 0.45); color: var(--cyan); background: rgba(56, 189, 248, 0.08); }
-
-    /* Projets */
-    .project-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-    .badge-mini {
-      display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 4px 10px;
-      border-radius: 8px; background: rgba(139, 92, 246, 0.18); color: #c4b5fd;
-      border: 1px solid rgba(139, 92, 246, 0.35); margin-bottom: 10px;
+    .card h3 { font-size: 1.22rem; margin-bottom: 10px; color: #fff; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; padding: 24px; }
+    .tag {
+      padding: 8px 15px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.88rem; color: #e2e8f0;
     }
-    .project-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .project-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
-
+    .ad-zone {
+      max-width: 960px; margin: 32px auto; padding: 16px;
+      text-align: center; border-radius: 20px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
     footer {
-      margin-top: 44px; padding: 22px; text-align: center;
-      color: var(--muted); font-size: 0.88rem;
+      margin-top: 38px; padding: 26px; text-align: center;
+      color: var(--muted); font-size: 0.9rem;
     }
-    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    footer a { color: var(--cyan); text-decoration: none; }
   </style>
 </head>
 <body>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-
-  <div class="container">
-    <!-- HERO -->
-    <section class="liquid-card hero">
-      <div class="status-pill"><span class="dot"></span> Available for Freelance, QA Testing & Security Audits</div>
+  <canvas id="canvas3d"></canvas>
+  <div class="wrapper">
+    <section class="liquid-panel hero tilt-card">
+      <div class="status-pill"><span class="status-dot"></span> Disponible pour Projets Logiciels, Audits de Sécurité &amp; Conseil IT</div>
       <h1>ObsidianSys</h1>
-      <div class="tagline">Full-Stack Developer • Mobile & Web QA Engineer • Cybersecurity & Network Specialist</div>
+      <div class="tagline">Architecte Logiciel • Spécialiste en Cybersécurité • Informatique Appliquée à la Gestion</div>
       <p class="bio">
-        Computer Science graduate (Applied Computer Science for Business Management) & Certified Cybersecurity Specialist.
-        I design high-performance multi-language web & Android applications (9 languages including Arabic RTL), build Python automation pipelines on Linux, and deliver thorough functional & security testing for global clients.
+        Diplômé en <strong>Informatique Appliquée à la Gestion</strong> et certifié à l'issue de formations spécialisées en <strong>cybersécurité</strong>, je conçois et déploie des applications sur mesure à haute valeur ajoutée pour les entreprises, les commerces et les organisations, tout en réalisant des audits de sécurité et des tests qualité rigoureux.
       </p>
       <div class="cta-row">
-        <a href="mailto:obsidiansys.official@gmail.com" class="btn btn-primary">✉️ Hire / Contact ObsidianSys</a>
-        <a href="https://github.com" target="_blank" class="btn btn-glass">💻 GitHub Profile</a>
-<a href="tools.html" style="display:inline-block; margin-left:10px; padding:10px 18px; border-radius:12px; background:rgba(56,189,248,0.18); border:1px solid #38bdf8; color:#38bdf8; font-weight:600; text-decoration:none;">🛠 Free Web Tools</a>
+        <a class="btn btn-primary" href="mailto:obsidiansys.official@gmail.com">✉ Contacter ObsidianSys</a>
+        <a class="btn btn-glass" href="https://wa.me" target="_blank">💬 WhatsApp Direct</a>
+        <a class="btn btn-glass" href="https://github.com" target="_blank">⚡ Profil GitHub</a>
+        <a class="btn btn-glass" href="tools.html">🛠 Outils Web Gratuits</a>
       </div>
     </section>
 
-    <!-- EXPERTISES -->
-    <h2 class="sec-title">⚡ Core Expertise & Services</h2>
+    <h2 class="section-title">⚡ Domaines d'Expertise &amp; Ingénierie</h2>
     <div class="grid-3">
-      <div class="liquid-card service-card">
-        <div class="icon-box">📱</div>
-        <h3>Web & Android App Development</h3>
-        <p>Modern HTML5, CSS3, Vanilla JS, and Capacitor Android builds (`.aab` ready for Google Play) with offline-first storage, Liquid Glass UI, and 9-language LTR/RTL localization.</p>
+      <div class="liquid-panel card tilt-card">
+        <span class="card-badge">Ingénierie Applicative</span>
+        <h3>Création d'Applications Métiers</h3>
+        <p>Conception complète d'applications mobiles et web performantes, ergonomiques et autonomes, taillées pour optimiser la gestion commerciale, le suivi opérationnel et la productivité.</p>
       </div>
-      <div class="liquid-card service-card">
-        <div class="icon-box">🐞</div>
-        <h3>QA & Crowdtesting Engineering</h3>
-        <p>End-to-end functional testing, edge-case bug hunting, network resilience checks, and multi-device testing across Linux Mint (Firefox/Chrome) and Android hardware.</p>
+      <div class="liquid-panel card tilt-card">
+        <span class="card-badge">Sécurité Offensive &amp; Défensive</span>
+        <h3>Cybersécurité &amp; Architecture Réseau</h3>
+        <p>Formation spécialisée en sécurité des systèmes d'information, analyse de vulnérabilités applicatives, durcissement d'infrastructures réseau et protection des données critiques.</p>
       </div>
-      <div class="liquid-card service-card">
-        <div class="icon-box">🛡️</div>
-        <h3>Cybersecurity & Network Systems</h3>
-        <p>Web vulnerability assessment (OWASP, IDOR, XSS, security headers), ethical auditing, MikroTik networking, and Python/CLI automation scripts.</p>
+      <div class="liquid-panel card tilt-card">
+        <span class="card-badge">Assurance Qualité</span>
+        <h3>Audit Technique &amp; Validation QA</h3>
+        <p>Tests fonctionnels approfondis, détection d'anomalies critiques, analyse de résilience et validation multi-environnements pour garantir des logiciels fiables avant déploiement.</p>
       </div>
     </div>
 
-    <!-- STACK TECHNIQUE -->
-    <h2 class="sec-title">🛠️ Technical Stack & Languages</h2>
-    <div class="liquid-card skills-wrap">
-      <span class="chip accent">Linux Mint / CLI (Zsh/Bash)</span>
-      <span class="chip accent">Python Automation</span>
-      <span class="chip accent">HTML5 • CSS3 • JavaScript</span>
-      <span class="chip accent">Capacitor Android (.AAB)</span>
-      <span class="chip">Cybersecurity & Web Auditing</span>
-      <span class="chip">QA Bug Reporting & Video Repro</span>
-      <span class="chip">Firebase & GitHub Pages</span>
-      <span class="chip">MikroTik & Networking</span>
-      <span class="chip">Android Diagnostics & Flashing</span>
-      <span class="chip">English (Certified) • French (Native) • Arabic (RTL)</span>
+    <h2 class="section-title">🧬 Compétences &amp; Formation Académique</h2>
+    <div class="liquid-panel tags">
+      <span class="tag">🎓 Diplôme en Informatique Appliquée à la Gestion</span>
+      <span class="tag">🛡 Formation Certifiée en Cybersécurité</span>
+      <span class="tag">📱 Développement d'Applications Sur Mesure</span>
+      <span class="tag">🔍 Audit de Vulnérabilités &amp; Sécurité Web</span>
+      <span class="tag">🌐 Architecture &amp; Administration Réseau</span>
+      <span class="tag">⚙ Automatisation &amp; Ingénierie Système</span>
+      <span class="tag">✅ Assurance Qualité Logicielle (QA)</span>
     </div>
 
-    <!-- PROJETS -->
-    <h2 class="sec-title">🚀 Featured Solutions</h2>
+    <h2 class="section-title">🚀 Solutions &amp; Réalisations</h2>
     <div class="grid-2">
-      <div class="liquid-card project-card">
-        <div>
-          <span class="badge-mini">Mobile & Business Management</span>
-          <h3>CashPro Multi-Language Suite</h3>
-          <p>100% offline-capable commercial inventory, sales, and credit management application supporting 9 languages (with full Arabic RTL) and automated PDF reporting.</p>
-        </div>
-        <span style="color:var(--cyan);font-size:0.85rem;font-weight:600">HTML5 • CSS3 • JS • Capacitor Android</span>
+      <div class="liquid-panel card tilt-card">
+        <span class="card-badge">Gestion &amp; Commerce</span>
+        <h3>Suite Professionnelle CashPro</h3>
+        <p>Solution complète de gestion commerciale, d'inventaire, de suivi des ventes et de trésorerie conçue pour fonctionner avec une fiabilité maximale et une prise en main immédiate.</p>
       </div>
-      <div class="liquid-card project-card">
-        <div>
-          <span class="badge-mini">Crowdtesting & QA Platform</span>
-          <h3>TdBeta Testing Network</h3>
-          <p>Lightweight micro-task and Android closed-testing coordination platform connecting app developers with real Android device testers.</p>
-        </div>
-        <span style="color:var(--emerald);font-size:0.85rem;font-weight:600">Web App • Automation • QA Workflows</span>
+      <div class="liquid-panel card tilt-card">
+        <span class="card-badge">Sécurité &amp; Diagnostic</span>
+        <h3>NetAudit-CLI &amp; Outils Scientifiques</h3>
+        <p>Suite d'utilitaires dédiés à l'audit réseau, à l'inspection cryptographique SSL/TLS, à l'analyse d'en-têtes de sécurité et au diagnostic technique rapide.</p>
       </div>
     </div>
+    <div class="ad-zone">
+      <p style="font-size: 0.72rem; opacity: 0.5; margin-bottom: 10px; text-transform: uppercase;">Sponsored Resources</p>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org"></script>
+      <div id="container-0e5489ff4ac91762e101d90f7e78abc2"></div>
+    </div>
 
-    <div class="liquid-card project-card"><div><span class="badge-mini">Cybersecurity &amp; CLI Suite</span><h3>ObsidianSec &amp; NetPulse Tools</h3><p>Open-source Python and Bash utilities for OWASP HTTP header auditing, MikroTik gateway diagnostics, QA reporting, and Android ADB inspection.</p></div><span style="color:var(--cyan);font-size:0.85rem;font-weight:600">Python 3 &bull; Bash &bull; Linux CLI</span></div>
-    <!-- PIED DE PAGE -->
-    
-<section style="max-width: 960px; margin: 36px auto; padding: 16px; text-align: center; border-radius: 16px; background: rgba(255, 255, 255, 0.03);">
-  <p style="font-size: 0.75rem; opacity: 0.55; margin-bottom: 12px; letter-spacing: 0.05em; text-transform: uppercase;">Sponsored Resources</p>
-  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org"></script>
-  <div id="container-0e5489ff4ac91762e101d90f7e78abc2"></div>
-</section>
+    <div class="ad-zone">
+      <script>
+        atOptions = {
+          'key' : 'c485c36808cd1b477519b298f2f1853e',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org"></script>
+    </div>
 
-
-<section style="max-width: 960px; margin: 24px auto; padding: 12px; text-align: center;">
-  <script>
-    atOptions = {
-      "key" : "c485c36808cd1b477519b298f2f1853e",
-      "format" : "iframe",
-      "height" : 250,
-      "width" : 300,
-      "params" : {}
-    };
-  </script>
-  <script data-cfasync="false" src="https://bauval.org/22/c485c36808cd1b477519b298f2f1853e"></script>
-</section>
-
-<footer class="liquid-card">
-      <strong>ObsidianSys</strong> — Software Engineering, QA Testing & Cybersecurity<br>
-      Direct Inquiries: <a href="mailto:obsidiansys.official@gmail.com">obsidiansys.official@gmail.com</a> • GitHub: <a href="https://github.com" target="_blank">@obsidiansys0</a>
+    <footer class="liquid-panel">
+      <strong>ObsidianSys</strong> — Ingénierie Logicielle, Cybersécurité &amp; Solutions de Gestion<br />
+      Contact : <a href="mailto:obsidiansys.official@gmail.com">obsidiansys.official@gmail.com</a> • <a href="https://wa.me" target="_blank">WhatsApp</a> • <a href="https://github.com" target="_blank">GitHub</a>
     </footer>
   </div>
+
+  <script>
+    const canvas = document.getElementById('canvas3d');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [], mouse = { x: -999, y: -999 };
+    function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize); resize();
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    for (let i = 0; i < 75; i++) {
+      particles.push({
+        x: Math.random() * w, y: Math.random() * h,
+        z: Math.random() * 1.6 + 0.4,
+        vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55
+      });
+    }
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx * p.z; p.y += p.vy * p.z;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.8 * p.z, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.65)';
+        ctx.fill();
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const d = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (d < 135) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - d / 135) * 0.25})`;
+            ctx.stroke();
+          }
+        }
+        const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (dm < 170) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - dm / 170) * 0.45})`;
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(900px) rotateX(0) rotateY(0)'; });
+    });
+  </script>
 </body>
 </html>
