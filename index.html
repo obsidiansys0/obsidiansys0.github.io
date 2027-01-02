@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ObsidianSys | Ingénierie Logicielle, Cybersécurité &amp; Solutions Numériques</title>
+  <title>ObsidianSys | Ingénierie Logicielle &amp; Cybersécurité</title>
   <link rel="stylesheet" href="snow.css" />
   <script src="snow.js"></script>
   <style>
@@ -24,26 +24,46 @@
     .nav-menu { display: flex; gap: 16px; flex-wrap: wrap; }
     .nav-menu a { color: #1e293b; text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 6px 10px; border-radius: 9px; transition: 0.2s; }
     .nav-menu a:hover { background: rgba(2, 132, 199, 0.12); color: #0284c7; }
-    .lang-bar { display: flex; gap: 6px; flex-wrap: wrap; }
-    .lang-btn { padding: 5px 10px; border-radius: 9px; border: 1px solid #fff; background: rgba(255,255,255,0.75); color: #0f172a; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-    .lang-btn.active, .lang-btn:hover { background: #0284c7; color: #fff; }
 
-    /* Grande Banniere Hero Overlay style Minimal Mistakes */
+    .lang-trigger {
+      padding: 8px 15px; border-radius: 12px; border: 1.5px solid #ffffff;
+      background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(14px);
+      color: #0f172a; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.14); transition: 0.2s;
+    }
+    .lang-trigger:hover { background: #0284c7; color: #ffffff; }
+    .lang-modal-overlay {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(15, 23, 42, 0.42); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .lang-modal-overlay.open { display: flex; }
+    .lang-modal {
+      width: min(380px, 100%); border-radius: 24px; padding: 24px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(255,255,255,0.72));
+      backdrop-filter: blur(28px) saturate(190%); -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1.5px solid #ffffff; box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25);
+      text-align: center;
+    }
+    .lang-modal h3 { font-size: 1.15rem; color: #0f172a; margin-bottom: 14px; }
+    .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .lang-choice {
+      padding: 12px; border-radius: 14px; border: 1.5px solid #ffffff;
+      background: rgba(255, 255, 255, 0.78); color: #0f172a; font-weight: 700;
+      font-size: 0.92rem; cursor: pointer; transition: 0.2s;
+    }
+    .lang-choice:hover, .lang-choice.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+
     .hero-banner {
-      position: relative; z-index: 1;
-      padding: 64px 32px;
-      background: linear-gradient(125deg, rgba(15, 23, 42, 0.82) 0%, rgba(3, 105, 161, 0.74) 55%, rgba(79, 70, 229, 0.68) 100%);
-      backdrop-filter: blur(12px);
-      color: #ffffff;
+      position: relative; z-index: 1; padding: 60px 32px;
+      background: linear-gradient(125deg, rgba(15, 23, 42, 0.84) 0%, rgba(3, 105, 161, 0.76) 55%, rgba(79, 70, 229, 0.70) 100%);
+      backdrop-filter: blur(12px); color: #ffffff;
       border-bottom: 1.5px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
     }
     .hero-inner { max-width: 1160px; margin: 0 auto; }
-    .hero-banner h1 {
-      font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 800; color: #ffffff !important;
-      -webkit-text-fill-color: #ffffff !important; margin-bottom: 12px; letter-spacing: -0.02em;
-    }
-    .hero-banner p { font-size: 1.12rem; color: #e2e8f0; max-width: 720px; margin-bottom: 24px; }
+    .hero-banner h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); font-weight: 800; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .hero-banner p { font-size: 1.1rem; color: #e2e8f0; max-width: 740px; margin-bottom: 24px; }
     .hero-cta {
       display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 12px;
       border: 1.5px solid #ffffff; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(10px);
@@ -51,10 +71,8 @@
     }
     .hero-cta:hover { background: #ffffff; color: #0f172a; }
 
-    /* Grille Principale 2 Colonnes (Sidebar Profil + Contenu Editorial) */
     .main-layout {
-      position: relative; z-index: 1;
-      max-width: 1160px; margin: 32px auto; padding: 0 20px;
+      position: relative; z-index: 1; max-width: 1160px; margin: 32px auto; padding: 0 20px;
       display: grid; grid-template-columns: 300px 1fr; gap: 26px; align-items: start;
     }
     @media (max-width: 880px) { .main-layout { grid-template-columns: 1fr; } }
@@ -62,8 +80,7 @@
     .glass-panel {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.28) 100%);
       backdrop-filter: blur(22px) saturate(185%); -webkit-backdrop-filter: blur(22px) saturate(185%);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      border-radius: 22px; padding: 24px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9); border-radius: 22px; padding: 24px;
       box-shadow: 0 18px 42px rgba(14, 116, 144, 0.10), inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
     }
     .avatar-circle {
@@ -79,21 +96,27 @@
     .side-links { display: flex; flex-direction: column; gap: 8px; }
     .side-links a {
       display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 11px;
-      background: rgba(255, 255, 255, 0.6); border: 1px solid #ffffff;
+      background: rgba(255, 255, 255, 0.62); border: 1px solid #ffffff;
       color: #0f172a; text-decoration: none; font-size: 0.86rem; font-weight: 600; transition: 0.2s;
     }
     .side-links a:hover { background: #0284c7; color: #ffffff; }
 
-    .content-col { display: flex; flex-direction: column; gap: 22px; }
+    .content-col { display: flex; flex-direction: column; gap: 24px; }
+    .sec-head { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
     .posts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .post-card { transition: transform 0.25s ease; }
+    .post-card { transition: transform 0.25s ease; display: flex; flex-direction: column; justify-content: space-between; }
     .post-card:hover { transform: translateY(-4px); }
     .cat-tag {
       display: inline-block; padding: 3px 10px; border-radius: 7px; font-size: 0.72rem; font-weight: 700;
       text-transform: uppercase; background: rgba(2, 132, 199, 0.14); color: #0369a1; margin-bottom: 10px;
     }
     .post-card h3 { font-size: 1.12rem; color: #0f172a; margin-bottom: 8px; }
-    .post-card p { font-size: 0.9rem; color: #334155; }
+    .post-card p { font-size: 0.9rem; color: #334155; margin-bottom: 14px; }
+    .proj-link {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 700;
+      color: #0284c7; text-decoration: none; padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .proj-link:hover { color: #4f46e5; }
 
     .ad-zone {
       position: relative; z-index: 1; max-width: 1120px; margin: 24px auto; padding: 16px;
@@ -109,23 +132,29 @@
   </style>
 </head>
 <body>
+  <div class="lang-modal-overlay" id="langOverlay" onclick="if(event.target===this) closeLangModal()">
+    <div class="lang-modal">
+      <h3 data-i18n="modal_title">🌐 Choisir la langue</h3>
+      <div class="lang-grid">
+        <button class="lang-choice active" id="opt-fr" onclick="selectLang('fr')">🇫🇷 Français</button>
+        <button class="lang-choice" id="opt-en" onclick="selectLang('en')">🇬🇧 English</button>
+        <button class="lang-choice" id="opt-ar" onclick="selectLang('ar')">🇸🇦 العربية</button>
+        <button class="lang-choice" id="opt-es" onclick="selectLang('es')">🇪🇸 Español</button>
+      </div>
+    </div>
+  </div>
+
   <header class="site-nav">
     <div class="nav-left">
       <a class="brand" href="index.html">⚡ ObsidianSys <small data-i18n="nav_sub">Ingénierie &amp; Cybersécurité</small></a>
       <nav class="nav-menu">
         <a href="#expertise" data-i18n="m_exp">Expertise</a>
-        <a href="#solutions" data-i18n="m_sol">Solutions</a>
+        <a href="#projects" data-i18n="m_sol">Projets</a>
         <a href="tools.html" data-i18n="m_tools">Outils Gratuits</a>
         <a href="cosmos.html" data-i18n="m_cos">Cosmos 3D</a>
-        <a href="https://github.com/obsidiansys0/obsidiansys0/obsidiansys0" target="_blank">GitHub</a>
       </nav>
     </div>
-    <div class="lang-bar">
-      <button class="lang-btn active" onclick="setLang('fr', this)">🇫🇷 Français</button>
-      <button class="lang-btn" onclick="setLang('en', this)">🇬🇧 English</button>
-      <button class="lang-btn" onclick="setLang('ar', this)">🇸🇦 العربية</button>
-      <button class="lang-btn" onclick="setLang('es', this)">🇪🇸 Español</button>
-    </div>
+    <button class="lang-trigger" id="langTrigger" onclick="openLangModal()">🌐 🇫🇷 Français ▾</button>
   </header>
 
   <section class="hero-banner">
@@ -142,45 +171,51 @@
       <div class="role" data-i18n="role">Architecte Logiciel &amp; Cybersécurité</div>
       <p data-i18n="side_bio">Ingénierie des systèmes de gestion, création d'applications sur mesure, audit de sécurité et assurance qualité logicielle.</p>
       <div class="side-links">
-        <a href="mailto:obsidiansys.official@gmail.com">✉ Email</a>
-        <a id="waSide" href="#" target="_blank">💬 WhatsApp</a>
-        <a id="ghSide" href="#" target="_blank">⚡ GitHub</a>
+        <a href="mailto:obsidiansys.official@gmail.com" data-i18n="l_email">✉ Contacter par Email</a>
+        <a id="waSide" href="#" target="_blank" data-i18n="l_wa">💬 WhatsApp Direct</a>
+        <a id="ghSide" href="#" target="_blank" data-i18n="l_gh">⚡ Profil GitHub</a>
         <a href="tools.html" data-i18n="m_tools">🛠 Outils Gratuits</a>
         <a href="cosmos.html" data-i18n="m_cos">🪐 Cosmos 3D</a>
       </div>
     </aside>
 
     <div class="content-col">
-      <section id="expertise" class="posts-grid">
-        <article class="glass-panel post-card">
-          <span class="cat-tag" data-i18n="c1_b">Ingénierie</span>
-          <h3 data-i18n="c1_t">Applications Métiers</h3>
-          <p data-i18n="c1_p">Conception d'applications performantes et autonomes adaptées à la gestion commerciale et opérationnelle.</p>
-        </article>
-        <article class="glass-panel post-card">
-          <span class="cat-tag" data-i18n="c2_b">Sécurité</span>
-          <h3 data-i18n="c2_t">Cybersécurité &amp; Réseau</h3>
-          <p data-i18n="c2_p">Analyse de vulnérabilités, audit SSL/TLS et protection des infrastructures critiques.</p>
-        </article>
-        <article class="glass-panel post-card">
-          <span class="cat-tag" data-i18n="c3_b">Qualité</span>
-          <h3 data-i18n="c3_t">Validation QA</h3>
-          <p data-i18n="c3_p">Tests fonctionnels approfondis et détection d'anomalies pour des déploiements fiables.</p>
-        </article>
-      </section>
+      <div>
+        <h2 class="sec-head" data-i18n="sec_exp">⚡ Domaines d'Expertise</h2>
+        <section id="expertise" class="posts-grid">
+          <article class="glass-panel post-card">
+            <div><span class="cat-tag" data-i18n="c1_b">Ingénierie</span><h3 data-i18n="c1_t">Applications Métiers</h3><p data-i18n="c1_p">Conception d'applications performantes et autonomes adaptées à la gestion commerciale.</p></div>
+          </article>
+          <article class="glass-panel post-card">
+            <div><span class="cat-tag" data-i18n="c2_b">Sécurité</span><h3 data-i18n="c2_t">Cybersécurité &amp; Réseau</h3><p data-i18n="c2_p">Analyse de vulnérabilités, audit SSL/TLS et protection des infrastructures critiques.</p></div>
+          </article>
+          <article class="glass-panel post-card">
+            <div><span class="cat-tag" data-i18n="c3_b">Qualité</span><h3 data-i18n="c3_t">Validation QA</h3><p data-i18n="c3_p">Tests fonctionnels approfondis et détection d'anomalies pour des déploiements fiables.</p></div>
+          </article>
+        </section>
+      </div>
 
-      <section id="solutions" class="posts-grid">
-        <article class="glass-panel post-card">
-          <span class="cat-tag" data-i18n="s1_b">Gestion</span>
-          <h3 data-i18n="s1_t">Suite CashPro</h3>
-          <p data-i18n="s1_p">Plateforme complète de gestion des ventes, d'inventaire et de trésorerie pour entreprises.</p>
-        </article>
-        <article class="glass-panel post-card">
-          <span class="cat-tag" data-i18n="s2_b">Diagnostic</span>
-          <h3 data-i18n="s2_t">NetAudit-CLI &amp; Utilitaires</h3>
-          <p data-i18n="s2_p">Outils d'audit réseau, de contrôle de sécurité et utilitaires web gratuits en ligne.</p>
-        </article>
-      </section>
+      <div>
+        <h2 class="sec-head" data-i18n="sec_proj">🚀 Projets &amp; Réalisations</h2>
+        <section id="projects" class="posts-grid">
+          <article class="glass-panel post-card">
+            <div><span class="cat-tag" data-i18n="p1_b">Gestion &amp; Commerce</span><h3 data-i18n="p1_t">Suite CashPro</h3><p data-i18n="p1_p">Solution complète de gestion des ventes, d'inventaire et de trésorerie pour entreprises.</p></div>
+            <a class="proj-link" id="p1Link" href="#" target="_blank" data-i18n="p_ask">💬 Demander une démo →</a>
+          </article>
+          <article class="glass-panel post-card">
+            <div><span class="cat-tag" data-i18n="p2_b">Cybersécurité</span><h3 data-i18n="p2_t">NetAudit-CLI &amp; ObsidianSec</h3><p data-i18n="p2_p">Suite d'audit réseau, inspection SSL/TLS et contrôle d'en-têtes de sécurité.</p></div>
+            <a class="proj-link" id="p2Link" href="#" target="_blank" data-i18n="p_code">⚡ Voir sur GitHub →</a>
+          </article>
+          <article class="glass-panel post-card">
+            <div><span class="cat-tag" data-i18n="p3_b">Infrastructure Réseau</span><h3 data-i18n="p3_t">NetPulse MikroTik Diag</h3><p data-i18n="p3_p">Outil de diagnostic, supervision de connectivité et optimisation de routeurs réseau.</p></div>
+            <a class="proj-link" id="p3Link" href="#" target="_blank" data-i18n="p_code">⚡ Voir sur GitHub →</a>
+          </article>
+          <article class="glass-panel post-card">
+            <div><span class="cat-tag" data-i18n="p4_b">Web &amp; Science 3D</span><h3 data-i18n="p4_t">Utilitaires &amp; Cosmos 3D</h3><p data-i18n="p4_p">8 outils quotidiens gratuits et explorateur interactif du système solaire en 3D.</p></div>
+            <a class="proj-link" href="tools.html" data-i18n="p_open">🛠 Ouvrir les Outils →</a>
+          </article>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -194,8 +229,13 @@
     <strong>ObsidianSys</strong> — <span data-i18n="nav_sub">Ingénierie &amp; Cybersécurité</span> • <a href="mailto:obsidiansys.official@gmail.com">obsidiansys.official@gmail.com</a>
   </footer>
   <script>
-    const waUrl = 'https://' + 'wa.me/23590770011', ghUrl = 'https://github.com/obsidiansys0/obsidiansys0/obsidiansys0';
-    document.getElementById('waSide').href = waUrl; document.getElementById('ghSide').href = ghUrl;
+    const waUrl = 'https://' + 'wa.me/23590770011', ghBase = 'https://' + 'github.com';
+    document.getElementById('waSide').href = waUrl;
+    document.getElementById('ghSide').href = ghBase;
+    document.getElementById('p1Link').href = waUrl;
+    document.getElementById('p2Link').href = ghBase + '/NetAudit-CLI';
+    document.getElementById('p3Link').href = ghBase + '/NetPulse-MikroTik-Diag';
+
     const s1 = document.createElement('script'); s1.async = true; s1.setAttribute('data-cfasync', 'false');
     s1.src = 'https://' + 'bauval.org/21/0e5489ff4ac91762e101d90f7e78abc2';
     document.getElementById('adBox1').appendChild(s1);
@@ -205,15 +245,24 @@
     document.getElementById('adBox2').appendChild(s2);
 
     const T = {
-      fr: { nav_sub:"Ingénierie & Cybersécurité", m_exp:"Expertise", m_sol:"Solutions", m_tools:"🛠 Outils Gratuits", m_cos:"🪐 Cosmos 3D", hero_t:"Architecture Logicielle & Cybersécurité", hero_p:"Conception d'applications métiers sur mesure, systèmes de gestion et audits de sécurité rigoureux.", hero_btn:"🛠 Explorer les Outils Gratuits", role:"Architecte Logiciel & Cybersécurité", side_bio:"Ingénierie des systèmes de gestion, création d'applications sur mesure, audit de sécurité et assurance qualité.", c1_b:"Ingénierie", c1_t:"Applications Métiers", c1_p:"Conception d'applications performantes et autonomes adaptées à la gestion commerciale.", c2_b:"Sécurité", c2_t:"Cybersécurité & Réseau", c2_p:"Analyse de vulnérabilités, audit SSL/TLS et protection des infrastructures.", c3_b:"Qualité", c3_t:"Validation QA", c3_p:"Tests fonctionnels approfondis et détection d'anomalies critiques.", s1_b:"Gestion", s1_t:"Suite CashPro", s1_p:"Plateforme complète de gestion des ventes, d'inventaire et de trésorerie.", s2_b:"Diagnostic", s2_t:"NetAudit-CLI & Utilitaires", s2_p:"Outils d'audit réseau, de contrôle de sécurité et utilitaires web gratuits.", ad_label:"Ressources Sponsorisées" },
-      en: { nav_sub:"Engineering & Cybersecurity", m_exp:"Expertise", m_sol:"Solutions", m_tools:"🛠 Free Tools", m_cos:"🪐 Cosmos 3D", hero_t:"Software Architecture & Cybersecurity", hero_p:"Custom business applications, management information systems, and rigorous security audits.", hero_btn:"🛠 Explore Free Tools", role:"Software Architect & Cybersecurity", side_bio:"Management systems engineering, custom app development, security auditing, and QA.", c1_b:"Engineering", c1_t:"Business Applications", c1_p:"High-performance autonomous applications built for commercial operations.", c2_b:"Security", c2_t:"Cybersecurity & Network", c2_p:"Vulnerability assessment, SSL/TLS auditing, and infrastructure protection.", c3_b:"Quality", c3_t:"QA Validation", c3_p:"In-depth functional testing and critical defect detection for reliable releases.", s1_b:"Management", s1_t:"CashPro Suite", s1_p:"Complete sales, inventory, and cashflow management platform.", s2_b:"Diagnostics", s2_t:"NetAudit-CLI & Utilities", s2_p:"Network auditing tools, security checks, and free online utilities.", ad_label:"Sponsored Resources" },
-      ar: { nav_sub:"الهندسة والأمن السيبراني", m_exp:"الخبرات", m_sol:"الحلول", m_tools:"🛠 أدوات مجانية", m_cos:"🪐 الكون 3D", hero_t:"هندسة البرمجيات والأمن السيبراني", hero_p:"تطوير تطبيقات الأعمال المخصصة ونظم المعلومات الإدارية والتدقيق الأمني الدقيق.", hero_btn:"🛠 استكشف الأدوات المجانية", role:"مهندس برمجيات وأمن سيبراني", side_bio:"هندسة نظم الإدارة، تطوير التطبيقات المخصصة، التدقيق الأمني وضمان الجودة.", c1_b:"الهندسة", c1_t:"تطبيقات الأعمال", c1_p:"تصميم تطبيقات عالية الأداء ومستقلة للإدارة التجارية والتشغيلية.", c2_b:"الأمن", c2_t:"الأمن السيبراني والشبكات", c2_p:"تحليل الثغرات، فحص شهادات التشفير وحماية البنية التحتية.", c3_b:"الجودة", c3_t:"ضمان الجودة (QA)", c3_p:"اختبارات وظيفية شاملة واكتشاف الأخطاء لضمان موثوقية الأنظمة.", s1_b:"الإدارة", s1_t:"منظومة CashPro", s1_p:"منصة متكاملة لإدارة المبيعات والمخزون والتدفقات المالية.", s2_b:"التشخيص", s2_t:"أداة NetAudit-CLI والأدوات", s2_p:"أدوات تدقيق الشبكات، الفحص الأمني والأدوات المجانية عبر الويب.", ad_label:"موارد برعاية إعلانية" },
-      es: { nav_sub:"Ingeniería y Ciberseguridad", m_exp:"Experiencia", m_sol:"Soluciones", m_tools:"🛠 Herramientas Gratis", m_cos:"🪐 Cosmos 3D", hero_t:"Arquitectura de Software y Ciberseguridad", hero_p:"Aplicaciones empresariales a medida, sistemas de gestión y auditorías de seguridad.", hero_btn:"🛠 Explorar Herramientas", role:"Arquitecto de Software y Ciberseguridad", side_bio:"Ingeniería de sistemas de gestión, desarrollo a medida, auditoría de seguridad y QA.", c1_b:"Ingeniería", c1_t:"Aplicaciones Empresariales", c1_p:"Diseño de aplicaciones autónomas de alto rendimiento para gestión comercial.", c2_b:"Seguridad", c2_t:"Ciberseguridad y Redes", c2_p:"Análisis de vulnerabilidades, auditoría SSL/TLS y protección de infraestructuras.", c3_b:"Calidad", c3_t:"Validación QA", c3_p:"Pruebas funcionales exhaustivas y detección de fallos críticos.", s1_b:"Gestión", s1_t:"Suite CashPro", s1_p:"Plataforma integral de ventas, inventario y tesorería.", s2_b:"Diagnóstico", s2_t:"NetAudit-CLI y Utilidades", s2_p:"Herramientas de auditoría de red, control de seguridad y utilidades web.", ad_label:"Recursos Patrocinados" }
+      fr: { label:"🌐 🇫🇷 Français ▾", page_t:"ObsidianSys | Ingénierie Logicielle & Cybersécurité", modal_title:"🌐 Choisir la langue", nav_sub:"Ingénierie & Cybersécurité", m_exp:"Expertise", m_sol:"Projets", m_tools:"🛠 Outils Gratuits", m_cos:"🪐 Cosmos 3D", hero_t:"Architecture Logicielle & Cybersécurité", hero_p:"Conception d'applications métiers sur mesure, systèmes d'information de gestion et audits de sécurité rigoureux.", hero_btn:"🛠 Explorer les Outils Gratuits", role:"Architecte Logiciel & Cybersécurité", side_bio:"Ingénierie des systèmes de gestion, création d'applications sur mesure, audit de sécurité et assurance qualité.", l_email:"✉ Contacter par Email", l_wa:"💬 WhatsApp Direct", l_gh:"⚡ Profil GitHub", sec_exp:"⚡ Domaines d'Expertise", c1_b:"Ingénierie", c1_t:"Applications Métiers", c1_p:"Conception d'applications performantes et autonomes adaptées à la gestion commerciale.", c2_b:"Sécurité", c2_t:"Cybersécurité & Réseau", c2_p:"Analyse de vulnérabilités, audit SSL/TLS et protection des infrastructures.", c3_b:"Qualité", c3_t:"Validation QA", c3_p:"Tests fonctionnels approfondis et détection d'anomalies critiques.", sec_proj:"🚀 Projets & Réalisations", p1_b:"Gestion & Commerce", p1_t:"Suite CashPro", p1_p:"Solution complète de gestion des ventes, d'inventaire et de trésorerie pour entreprises.", p2_b:"Cybersécurité", p2_t:"NetAudit-CLI & ObsidianSec", p2_p:"Suite d'audit réseau, inspection SSL/TLS et contrôle d'en-têtes de sécurité.", p3_b:"Infrastructure Réseau", p3_t:"NetPulse MikroTik Diag", p3_p:"Outil de diagnostic, supervision de connectivité et optimisation de routeurs réseau.", p4_b:"Web & Science 3D", p4_t:"Utilitaires & Cosmos 3D", p4_p:"8 outils quotidiens gratuits et explorateur interactif du système solaire en 3D.", p_ask:"💬 Demander une démo →", p_code:"⚡ Voir sur GitHub →", p_open:"🛠 Ouvrir les Outils →", ad_label:"Ressources Sponsorisées" },
+      en: { label:"🌐 🇬🇧 English ▾", page_t:"ObsidianSys | Software Engineering & Cybersecurity", modal_title:"🌐 Select Language", nav_sub:"Engineering & Cybersecurity", m_exp:"Expertise", m_sol:"Projects", m_tools:"🛠 Free Tools", m_cos:"🪐 Cosmos 3D", hero_t:"Software Architecture & Cybersecurity", hero_p:"Custom business applications, management information systems, and rigorous security audits.", hero_btn:"🛠 Explore Free Tools", role:"Software Architect & Cybersecurity", side_bio:"Management systems engineering, custom app development, security auditing, and QA.", l_email:"✉ Contact via Email", l_wa:"💬 Direct WhatsApp", l_gh:"⚡ GitHub Profile", sec_exp:"⚡ Core Expertise", c1_b:"Engineering", c1_t:"Business Applications", c1_p:"High-performance autonomous applications built for commercial operations.", c2_b:"Security", c2_t:"Cybersecurity & Network", c2_p:"Vulnerability assessment, SSL/TLS auditing, and infrastructure protection.", c3_b:"Quality", c3_t:"QA Validation", c3_p:"In-depth functional testing and critical defect detection for reliable releases.", sec_proj:"🚀 Featured Projects", p1_b:"Management & Commerce", p1_t:"CashPro Suite", p1_p:"Complete sales, inventory, and cashflow management solution for businesses.", p2_b:"Cybersecurity", p2_t:"NetAudit-CLI & ObsidianSec", p2_p:"Network auditing suite, SSL/TLS inspection, and security header checks.", p3_b:"Network Infrastructure", p3_t:"NetPulse MikroTik Diag", p3_p:"Connectivity monitoring, diagnostics, and network router optimization tool.", p4_b:"Web & 3D Science", p4_t:"Utilities & Cosmos 3D", p4_p:"8 free daily utilities and interactive 3D Solar System explorer.", p_ask:"💬 Request a Demo →", p_code:"⚡ View on GitHub →", p_open:"🛠 Open Tools →", ad_label:"Sponsored Resources" },
+      ar: { label:"🌐 🇸🇦 العربية ▾", page_t:"ObsidianSys | هندسة البرمجيات والأمن السيبراني", modal_title:"🌐 اختر اللغة", nav_sub:"الهندسة والأمن السيبراني", m_exp:"الخبرات", m_sol:"المشاريع", m_tools:"🛠 أدوات مجانية", m_cos:"🪐 الكون 3D", hero_t:"هندسة البرمجيات والأمن السيبراني", hero_p:"تطوير تطبيقات الأعمال المخصصة ونظم المعلومات الإدارية والتدقيق الأمني الدقيق.", hero_btn:"🛠 استكشف الأدوات المجانية", role:"مهندس برمجيات وأمن سيبراني", side_bio:"هندسة نظم الإدارة، تطوير التطبيقات المخصصة، التدقيق الأمني وضمان الجودة.", l_email:"✉ تواصل عبر البريد", l_wa:"💬 واتساب مباشر", l_gh:"⚡ حساب GitHub", sec_exp:"⚡ مجالات الخبرة", c1_b:"الهندسة", c1_t:"تطبيقات الأعمال", c1_p:"تصميم تطبيقات عالية الأداء ومستقلة للإدارة التجارية والتشغيلية.", c2_b:"الأمن", c2_t:"الأمن السيبراني والشبكات", c2_p:"تحليل الثغرات، فحص شهادات التشفير وحماية البنية التحتية.", c3_b:"الجودة", c3_t:"ضمان الجودة (QA)", c3_p:"اختبارات وظيفية شاملة واكتشاف الأخطاء لضمان موثوقية الأنظمة.", sec_proj:"🚀 المشاريع والإنجازات", p1_b:"الإدارة والتجارة", p1_t:"منظومة CashPro", p1_p:"حل متكامل لإدارة المبيعات والمخزون والتدفقات المالية للشركات.", p2_b:"الأمن السيبراني", p2_t:"NetAudit-CLI و ObsidianSec", p2_p:"مجموعة أدوات تدقيق الشبكات وفحص شهادات التشفير وترويسات الأمان.", p3_b:"البنية التحتية للشبكات", p3_t:"NetPulse MikroTik Diag", p3_p:"أداة تشخيص الشبكات ومراقبة الاتصال وتحسين أداء أجهزة التوجيه.", p4_b:"الويب والعلوم 3D", p4_t:"الأدوات والكون 3D", p4_p:"8 أدوات يومية مجانية ومستكشف تفاعلي للمجموعة الشمسية ثلاثي الأبعاد.", p_ask:"💬 اطلب عرضاً تجريبياً ←", p_code:"⚡ عرض على GitHub ←", p_open:"🛠 افتح الأدوات ←", ad_label:"موارد برعاية إعلانية" },
+      es: { label:"🌐 🇪🇸 Español ▾", page_t:"ObsidianSys | Ingeniería de Software y Ciberseguridad", modal_title:"🌐 Seleccionar idioma", nav_sub:"Ingeniería y Ciberseguridad", m_exp:"Experiencia", m_sol:"Proyectos", m_tools:"🛠 Herramientas Gratis", m_cos:"🪐 Cosmos 3D", hero_t:"Arquitectura de Software y Ciberseguridad", hero_p:"Aplicaciones empresariales a medida, sistemas de gestión y auditorías de seguridad.", hero_btn:"🛠 Explorar Herramientas", role:"Arquitecto de Software y Ciberseguridad", side_bio:"Ingeniería de sistemas de gestión, desarrollo a medida, auditoría de seguridad y QA.", l_email:"✉ Contactar por Email", l_wa:"💬 WhatsApp Directo", l_gh:"⚡ Perfil de GitHub", sec_exp:"⚡ Áreas de Especialización", c1_b:"Ingeniería", c1_t:"Aplicaciones Empresariales", c1_p:"Diseño de aplicaciones autónomas de alto rendimiento para gestión comercial.", c2_b:"Seguridad", c2_t:"Ciberseguridad y Redes", c2_p:"Análisis de vulnerabilidades, auditoría SSL/TLS y protección de infraestructuras.", c3_b:"Calidad", c3_t:"Validación QA", c3_p:"Pruebas funcionales exhaustivas y detección de fallos críticos.", sec_proj:"🚀 Proyectos Destacados", p1_b:"Gestión y Comercio", p1_t:"Suite CashPro", p1_p:"Solución integral de ventas, inventario y tesorería para empresas.", p2_b:"Ciberseguridad", p2_t:"NetAudit-CLI y ObsidianSec", p2_p:"Suite de auditoría de red, inspección SSL/TLS y control de seguridad.", p3_b:"Infraestructura de Red", p3_t:"NetPulse MikroTik Diag", p3_p:"Herramienta de diagnóstico, monitoreo y optimización de enrutadores.", p4_b:"Web y Ciencia 3D", p4_t:"Utilidades y Cosmos 3D", p4_p:"8 utilidades diarias gratuitas y explorador interactivo del Sistema Solar 3D.", p_ask:"💬 Solicitar Demo →", p_code:"⚡ Ver en GitHub →", p_open:"🛠 Abrir Herramientas →", ad_label:"Recursos Patrocinados" }
     };
-    function setLang(l, btn) {
-      const d = T[l] || T.fr; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+
+    function openLangModal() { document.getElementById('langOverlay').classList.add('open'); }
+    function closeLangModal() { document.getElementById('langOverlay').classList.remove('open'); }
+    function selectLang(l) {
+      const d = T[l] || T.fr;
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+      document.title = d.page_t;
+      document.getElementById('langTrigger').textContent = d.label;
       document.querySelectorAll('[data-i18n]').forEach(e => { const k = e.getAttribute('data-i18n'); if (d[k]) e.textContent = d[k]; });
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+      document.querySelectorAll('.lang-choice').forEach(b => b.classList.remove('active'));
+      const act = document.getElementById('opt-' + l); if (act) act.classList.add('active');
+      closeLangModal();
     }
   </script>
   <script data-goatcounter="https://goatcounter.com" async src="zgo.at"></script>
