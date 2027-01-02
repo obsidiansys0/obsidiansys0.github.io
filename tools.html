@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ObsidianSys | Free Developer, Security &amp; Business Web Tools</title>
+  <meta name="description" content="Générateur de lien WhatsApp, QR Code instantané, convertisseur FCFA/Rial/EUR/USD, QR Wi-Fi, calculateur commercial et outils de sécurité gratuits." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ObsidianSys | 8 Outils Web Gratuits & Utilitaires Quotidiens" />
+  <meta property="og:description" content="Générateur de lien WhatsApp, QR Code instantané, convertisseur FCFA/Rial/EUR/USD, QR Wi-Fi, calculateur commercial et outils de sécurité gratuits." />
+  <meta property="og:url" content="https://obsidiansys0.github.io/tools.html" />
+  <link rel="canonical" href="https://obsidiansys0.github.io/tools.html" />
   <style>
     :root { --bg: #0b0f19; --card: rgba(255, 255, 255, 0.05); --border: rgba(255, 255, 255, 0.12); --accent: #38bdf8; --text: #f8fafc; --muted: #94a3b8; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -26,6 +32,42 @@
     .ad-box { max-width: 960px; margin: 28px auto; padding: 16px; text-align: center; border-radius: 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); }
     footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); }
   </style>
+
+<style id="obsidian-polish">
+  .bento-card::before, .card::before, .glass-card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.45), transparent 45%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+  }
+  .share-fab {
+    position: fixed; bottom: 20px; right: 20px; z-index: 50;
+    padding: 11px 18px; border-radius: 999px; border: 1px solid rgba(56,189,248,0.45);
+    background: rgba(10, 16, 32, 0.78); backdrop-filter: blur(18px); color: #fff;
+    font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5); transition: transform 0.2s ease;
+  }
+  .share-fab:hover { transform: translateY(-2px); border-color: #38bdf8; }
+</style>
+<script id="obsidian-polish-js">
+  document.addEventListener("pointermove", e => {
+    document.querySelectorAll(".bento-card, .card, .glass-card").forEach(el => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      el.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+  function shareObsidian() {
+    const shareData = { title: document.title, url: window.location.href };
+    if (navigator.share) { navigator.share(shareData).catch(() => {}); }
+    else {
+      navigator.clipboard?.writeText(window.location.href);
+      const btn = document.getElementById("shareFab");
+      if (btn) { const old = btn.textContent; btn.textContent = "✅ Lien copié !"; setTimeout(() => btn.textContent = old, 2200); }
+    }
+  }
+</script>
+
 </head>
 <body>
   <div class="container">
